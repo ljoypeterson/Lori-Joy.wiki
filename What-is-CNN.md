@@ -1,0 +1,3 @@
+What is CNN in simple words?
+What Is a Convolutional Neural Network? | 3 things you need ...
+A convolutional neural network (CNN or ConvNet) is a network architecture for deep learning that learns directly from data. CNNs are particularly useful for finding patterns in images to recognize objects, classes, and categories. They can also be quite effective for classifying audio, time-series, and signal data.
