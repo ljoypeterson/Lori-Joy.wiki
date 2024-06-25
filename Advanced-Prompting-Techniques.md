@@ -1,4 +1,5 @@
 Welcome to the Lori-Joy wiki!
+
 Few-Shot Learning (FSL) (Fei-Fei et al., 2006;
 Wang et al., 2019) is often conflated with Few-Shot
 Prompting (Brown et al., 2020). It is important
@@ -7,6 +8,8 @@ paradigm to adapt parameters with a few examples,
 while Few-Shot Prompting is specific to prompts in
 the GenAI settings and does not involve updating
 model parameters.
+
+
 
 2.2.1.1 Few-Shot Prompting Design Decisions
 Selecting exemplars for a prompt is a difficult task–
@@ -101,23 +104,28 @@ stage, a model proposes useful unlabeled candidate
 exemplars for an annotator to label. In the second stage, the labeled pool is used for Few-Shot
 Prompting. Vote-K also ensures that newly added
 exemplars are sufficiently different than existing
-ones to increase diversity and representativeness.
-Self-Generated In-Context Learning (SG-ICL)
+ones to increase diversity and representativeness.**
+
+
+**Self-Generated In-Context Learning (SG-ICL)**
 (Kim et al., 2022) leverages a GenAI to automatically generate exemplars. While better than zeroshot scenarios when training data is unavailable,
 the generated samples are not as effective as actual
 data.
-Prompt Mining (Jiang et al., 2020) is the process
+
+**Prompt Mining **(Jiang et al., 2020) is the process
 of discovering optimal "middle words" in prompts
 (effectively prompt templates) through large corpus
 analysis. For example, instead of using the common "Q: A:" format for few-shot prompts, there
 may exist something similar which occurs more frequently in the corpus. Formats which occur more
 often in the corpus will likely lead to improved
 prompt performance.
+
 More Complicated Techniques such as LENS
 (Li and Qiu, 2023a), UDR (Li et al., 2023f), and
 Active Example Selection (Zhang et al., 2022a)
 leverage iterative filtering, embedding and retrieval,
 and reinforcement learning, respectively.
+
 
 
 2.2.2 Zero-Shot
@@ -198,6 +206,7 @@ Q: {QUESTION}
 A:
 
 Figure 2.8: A One-Shot Chain-of-Thought Prompt.
+
 2.2.3.1 Zero-Shot-CoT
 The most straightforward version of CoT contains
 zero exemplars. It involves appending a thought
@@ -211,11 +220,12 @@ inducer. Zero-Shot-CoT approaches are attractive
 as they don’t require exemplars and are generally
 task agnostic.
 
-Step-Back Prompting (Zheng et al., 2023c) is a
-modification of CoT where the LLM is first asked
+Step-Back Prompting (Zheng et al., 2023c) 
+is a modification of CoT where the LLM is first asked
 a generic, high-level question about relevant concepts or facts before delving into reasoning. This
 approach has improved performance significantly
 on multiple reasoning benchmarks for both PaLM2L and GPT-4.
+
 Analogical Prompting (Yasunaga et al., 2023)
 is similar to SG-ICL, and automatically generates
 exemplars that include CoTs. It has demonstrated
@@ -277,10 +287,12 @@ training exemplars with CoT. At test time, it retrieves similar instances to the
 technique has shown substantial improvements in
 benchmarks like Arithmetic, commonsense, and
 factual reasoning.
+
 Automatic Chain-of-Thought (Auto-CoT) Prompting (Zhang et al., 2022b) uses Wei et al. (2022)’s
 Zero-Shot prompt to automatically generate chains
 of thought. These are then used to build a Few-Shot
 CoT prompt for a test sample.
+
 2.2.4 Decomposition
 Significant research has focused on decomposing
 complex problems into simpler sub-questions. This
@@ -290,12 +302,14 @@ techniques, such as CoT, which often naturally
 breaks down problems into simpler components.
 However, explicitly breaking down problems can
 further improve LLMs’ problem solving ability.
+
 Least-to-Most Prompting (Zhou et al., 2022a)
 starts by prompting a LLM to break a given problem into sub-problems without solving them. Then,
 it solves them sequentially, appending model responses to the prompt each time, until it arrives
 at a final result. This method has shown significant improvements in tasks involving symbolic
 manipulation, compositional generalization, and
 mathematical reasoning.
+
 Decomposed Prompting (DECOMP) (Khot
 et al., 2022) Few-Shot prompts a LLM to show it
 how to use certain functions. These might include
@@ -304,6 +318,7 @@ these are often implemented as separate LLM calls.
 Given this, the LLM breaks down its original problem into sub-problems which it sends to different
 functions. It has shown improved performance over
 Least-to-Most prompting on some tasks.
+
 Plan-and-Solve Prompting (Wang et al., 2023f)
 consists of an improved Zero-Shot CoT prompt,
 "Let’s first understand the problem and devise a
@@ -321,6 +336,7 @@ problem (through prompting) and decides which
 steps to continue with, then keeps creating more
 thoughts. ToT is particularly effective for tasks that
 require search and planning.
+
 Recursion-of-Thought (Lee and Kim, 2023) is
 similar to regular CoT. However, every time it encounters a complicated problem in the middle of its
 reasoning chain, it sends this problem into another
@@ -331,6 +347,7 @@ improvements on arithmetic and algorithmic tasks.
 Though implemented using fine-tuning to output a
 special token that sends sub-problem into another
 prompt, it could also be done only through prompting.
+
 Program-of-Thoughts (Chen et al., 2023d) uses
 LLMs like Codex to generate programming code
 as reasoning steps. A code interpreter executes
@@ -343,11 +360,13 @@ symbolic language (e.g. Python) reasoning, just
 like Program-of-Thoughts. However, it also makes
 use of different types of symbolic languages in a
 task-dependent fashion.
+
 Skeleton-of-Thought (Ning et al., 2023) focuses
 on accelerating answer speed through parallelization. Given a problem, it prompts an LLM to create
 a skeleton of the answer, in a sense, sub-problems
 to be solved. Then, in parallel, it sends these questions to an LLM and concatenates all the outputs
 to get a final response.
+
 2.2.5 Ensembling
 In GenAI, ensembling is the process of using multiple prompts to solve the same problem, then aggregating these responses into a final output. In many
 cases, a majority vote—selecting the most frequent
@@ -355,6 +374,7 @@ response—is used to generate the final output. Ensembling techniques reduce th
 outputs and often improving accuracy, but come
 with the cost of increasing the number of model
 calls needed to reach a final answer.
+
 Demonstration Ensembling (DENSE) (Khalifa
 et al., 2023) creates multiple few-shot prompts,
 each containing a distinct subset of exemplars from
@@ -373,6 +393,7 @@ et al., 2022) creates multiple prompt templates with
 varied styles and exemplars, then selects the optimal template as the one that maximizes mutual
 information between the prompt and the LLM’s
 outputs.
+
 Self-Consistency (Wang et al., 2022) is based
 on the intuition that multiple different reasoning
 paths can lead to the same answer. This method
@@ -382,6 +403,7 @@ diverse reasoning paths. Next, it uses a majority
 vote over all generated responses to select a final
 response. Self-Consistency has shown improvements on arithmetic, commonsense, and symbolic
 reasoning tasks.
+
 Universal Self-Consistency (Chen et al., 2023e)
 is similar to Self-Consistency except that rather
 that selecting the majority response by programmatically counting how often it occurs, it inserts
@@ -395,6 +417,7 @@ chains (but not necessarily final answers) for a
 given problem. Next, it inserts all of these chains
 in a single prompt template then generates a final
 answer from them.
+
 DiVeRSe (Li et al., 2023i) creates multiple
 prompts for a given problem then performs SelfConsistency for each, generating multiple reason14
 ing paths. They score reasoning paths based on
@@ -407,6 +430,7 @@ selecting a high agreement subset of the outputs
 to be included in the final prompt as exemplars. It
 again performs Self-Consistency with this final
 prompt.
+
 Universal Self-Adaptive Prompting (USP) (Wan
 et al., 2023b) builds upon the success of COSP, aiming to make it generalizable to all tasks. USP makes
 use of unlabeled data to generate exemplars and a
@@ -415,6 +439,8 @@ Additionally, USP does not use Self-Consistency.
 Prompt Paraphrasing (Jiang et al., 2020) transforms an original prompt by changing some of the
 wording, while still maintaining the overall meaning. It is effectively a data augmentation technique
 that can be used to generate prompts for an ensemble.
+
+
 2.2.6 Self-Criticism
 When creating GenAI systems, it can be useful to
 have LLMs criticize their own outputs (Huang et al.,
@@ -423,6 +449,7 @@ this output correct) or the LLM could be prompted
 to provide feedback, which is then used to improve
 the answer. Many approaches to generating and
 integrating self-criticism have been developed.
+
 Self-Calibration (Kadavath et al., 2022) first
 prompts an LLM to answer a question. Then, it
 builds a new prompt that includes the question, the
@@ -431,6 +458,7 @@ whether the answer is correct. This can be useful
 for gauging confidence levels when applying LLMs
 when deciding when to accept or revise the original
 answer.
+
 Self-Refine (Madaan et al., 2023) is an iterative
 framework where, given an initial answer from the
 LLM, it prompts the same LLM to provide feedback on the answer, and then prompts the LLM to
@@ -438,6 +466,7 @@ improve the answer based on the feedback. This
 iterative process continues until a stopping condition is met (e.g., max number of steps reached).
 Self-Refine has demonstrated improvement across
 a range of reasoning, coding, and generation tasks.
+
 Reversing Chain-of-Thought (RCoT) (Xue
 et al., 2023) first prompts LLMs to reconstruct
 the problem based on generated answer. Then, it
@@ -446,12 +475,14 @@ original problem and the reconstructed problem
 as a way to check for any inconsistencies. These
 inconsistencies are then converted to feedback for
 the LLM to revise the generated answer.
+
 Self-Verification (Weng et al., 2022) generates multiple candidate solutions with Chain-ofThought (CoT). It then scores each solution by
 masking certain parts of the original question and
 asking an LLM to predict them based on the rest
 of the question and the generated solution. This
 method has shown improvement on eight reasoning
 datasets.
+
 Chain-of-Verification (COVE) (Dhuliawala
 et al., 2023) first uses an LLM to generate an
 answer to a given question. Then creates a list
@@ -462,6 +493,7 @@ is given to the LLM to produce the final revised
 answer. This method has shown improvements in
 various question-answering and text-generation
 tasks.
+
 Cumulative Reasoning (Zhang et al., 2023b)
 first generates several potential steps in answering
 the question. It then has a LLM evaluate them, deciding to either accept or reject these steps. Finally,
@@ -469,4 +501,5 @@ it checks whether it has arrived at the final answer.
 If so, it terminates the process, but otherwise it
 repeats it. This method has demonstrated improvements in logical inference tasks and mathematical
 problem.
+
 2.3 Prompting Technique
